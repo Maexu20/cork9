@@ -57,7 +57,7 @@ const DEG = Math.PI / 180;
 const PX_PER_M = 40;
 const MAX_SPEED = 1100;
 const FLIP_RATE = 7.2; // rad/s
-const SPIN_RATE = 12.5; // rad/s
+const SPIN_RATE = 16; // rad/s, so a 900 fits in about 1 s of air
 const COMBO_WINDOW = 3; // seconds on the ground before the multiplier resets
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
@@ -147,10 +147,10 @@ class Terrain {
   private rail() {
     const a = 17 * DEG;
     this.easeTo(a, 140, 3);
-    const len = rand(220, 380);
+    const len = rand(420, 680);
     const x1 = this.gx + 90;
     const x2 = x1 + len;
-    const h = 30;
+    const h = 18;
     this.lineTo(len + 260, a);
     this.rails.push({
       x1,
@@ -164,7 +164,7 @@ class Terrain {
     this.easeTo(18 * DEG, 120, 3);
     const x0 = this.gx;
     this.lineTo(320, 18 * DEG);
-    this.rocks.push({ x: x0 + 190, r: rand(20, 28) });
+    this.rocks.push({ x: x0 + 190, r: rand(16, 22) });
   }
 
   ensure(x: number) {
@@ -503,7 +503,7 @@ export class Cork9Game {
 
     // rocks in the air
     for (const r of t.rocks) {
-      if (Math.abs(this.x - r.x) < r.r && this.y > t.groundY(r.x) - r.r * 1.3) {
+      if (Math.abs(this.x - r.x) < r.r * 0.8 && this.y > t.groundY(r.x) - r.r * 0.9) {
         this.crash("Rock!");
         return;
       }
